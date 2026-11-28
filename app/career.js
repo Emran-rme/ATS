@@ -100,6 +100,10 @@ export default function Career({ children }) {
             return;
         }
         try {
+            if (user.phone && (user.resume_name || user.about || user.experience) && !(await api("holland")).completed) {
+                go("/assessment?jobId=" + encodeURIComponent(job.id));
+                return;
+            }
             await api("apply", { jobId: job.id });
             setApplications((await api("applications")).applications);
             notify("درخواست شما با موفقیت ثبت شد.");

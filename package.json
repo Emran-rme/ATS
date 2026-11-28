@@ -8,9 +8,11 @@
     "start": "next start"
   },
   "dependencies": {
+    "bidi-js": "^1.1.0",
     "fast-xml-parser": "^5.12.1",
     "lucide-react": "1.72.0",
     "next": "16.4.6",
+    "pdfkit": "^0.21.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",

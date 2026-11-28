@@ -24,6 +24,7 @@ COPY --from=build --chown=node:node /app/next.config.mjs ./next.config.mjs
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/app/fonts ./app/fonts
 RUN mkdir -p /app/data && chown node:node /app/data
 USER node
 EXPOSE 3000
