@@ -15,16 +15,16 @@ docker save -o golpakhsh-ats-ats-path.tar golpakhsh-ats:ats-path
 
 ## راه‌اندازی روی سرور
 
-در `/opt/taskmanagment`، فایل Compose تکمیلی را با نام `docker-compose.ats.yml` قرار دهید و در فایل `.env` موجود، یک خط `ATS_ADMIN_PASSWORD` با رمز قوی و متفاوت اضافه کنید. مقادیر موجود فایل را حفظ کنید. سپس:
+در `/opt/taskmanagment`، فایل Compose تکمیلی را با نام `docker-compose.ats.yml` قرار دهید و در فایل `.env` موجود، `ATS_ADMIN_PASSWORD` و `ATS_POSTGRES_PASSWORD` را با رمزهای قوی و متفاوت تنظیم کنید. ایمیج `postgres:17` نیز باید روی سرور موجود باشد. مقادیر موجود فایل را حفظ کنید. سپس:
 
 ```bash
 docker load -i golpakhsh-ats-ats-path.tar
 docker compose -f docker-compose.yml -f docker-compose.ats.yml config --quiet
-docker compose -f docker-compose.yml -f docker-compose.ats.yml up -d --no-deps ats
+docker compose -f docker-compose.yml -f docker-compose.ats.yml up -d ats
 docker compose -f docker-compose.yml -f docker-compose.ats.yml ps
 ```
 
-پایگاه داده در volume مستقل `ats_data` نگهداری می‌شود. داده‌های سامانه فعلی و پایگاه داده آن تغییر نمی‌کنند. ایمیج حاوی رزومه‌ها و پایگاه داده قبلی نیست؛ برای انتقال اطلاعات موجود دستورهای مربوط به SQLite در README اصلی را با volume جدید تطبیق دهید و پیش از جایگزینی از داده‌ها نسخه پشتیبان بگیرید.
+پایگاه داده PostgreSQL در volume مستقل `ats_postgres_data` نگهداری می‌شود. داده‌های SQLite قبلی به آن منتقل نمی‌شوند و پایگاه داده جدید خالی است.
 
 ## تنظیم Nginx موجود
 
