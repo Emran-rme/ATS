@@ -45,6 +45,10 @@ function Applications() {
                                                 </p>
                                                 {a.sync_status === 'pending' && <p>در انتظار ارسال به شیرپوینت</p>}
                                                 {a.sync_status === 'sent' && <p>ارسال به شیرپوینت انجام شد</p>}
+                                                {a.status_unavailable && <p>دریافت آخرین وضعیت از شیرپوینت موقتاً امکان‌پذیر نیست.</p>}
+                                                <ol aria-label="مراحل درخواست" className="mt-4 flex flex-wrap gap-2 text-xs">
+                                                    {(a.status === 'رد شده' ? ['ثبت اولیه رزومه', 'رد شده'] : ['ثبت اولیه رزومه', 'در انتظار آزمون', 'مصاحبه']).map((step, index) => <li key={step} className={'rounded-lg px-3 py-2 ' + (step === a.status ? 'bg-blue-50 font-bold text-[#07539b]' : 'bg-slate-50 text-slate-400')}><span className="ml-1">{new Intl.NumberFormat('fa-IR').format(index + 1)}</span>{step}</li>)}
+                                                </ol>
                                             </div>
                                             <span className="mr-auto flex items-center gap-2 rounded-full bg-amber-50 px-3 py-2 text-xs text-amber-700">
                                                 <Clock3 size={15} />
