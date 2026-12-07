@@ -33,7 +33,7 @@ function Results() {
     <div className="rounded-3xl bg-[#07539b] p-7 text-white"><h1 className="text-2xl font-bold">نتایج آزمون‌ها</h1><p className="mt-3 text-blue-100">نتایج ثبت‌شده شما برای این درخواست</p></div>
     {error ? <p className="mt-6 rounded-xl bg-white p-5">{error}</p> : !results ? <p className="mt-6">در حال دریافت نتایج...</p> : results.length === 0 ? <p className="mt-6 rounded-xl bg-white p-5">هنوز نتیجه‌ای برای این درخواست ثبت نشده است.</p> : <>
       <div className="mt-6 flex flex-wrap gap-3">{results.map(item => <button key={item.type} onClick={() => setSelected(item.type)} className={'rounded-xl border px-4 py-3 text-sm font-bold ' + (selected === item.type ? 'border-blue-700 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700')}>{titles[item.type] || item.type}</button>)}</div>
-      {current ? <><h2 className="mt-6 font-bold">{titles[current.type]}</h2><AssessmentResults type={current.type} result={current.result} onBack={() => setSelected('')} /></> : <p className="mt-6 text-sm text-slate-600">برای مشاهده جزئیات، یک آزمون را انتخاب کنید.</p>}
+      {current ? <><h2 className="mt-6 font-bold">{titles[current.type]}</h2><AssessmentResults key={current.type} type={current.type} result={current.result} onBack={() => setSelected('')} /></> : <p className="mt-6 text-sm text-slate-600">برای مشاهده جزئیات، یک آزمون را انتخاب کنید.</p>}
     </>}
     <div className="mt-6 flex flex-wrap gap-4"><button className="text-sm text-blue-700" onClick={() => go('/applications')}>بازگشت به درخواست‌ها</button>{applicationId && <button className="text-sm text-blue-700" onClick={() => go('/assessment?applicationId=' + encodeURIComponent(applicationId))}>آزمون‌های این درخواست</button>}</div>
   </div></main>;
