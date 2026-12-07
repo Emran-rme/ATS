@@ -43,10 +43,11 @@ function Applications() {
                                                     شرکت گل‌پخش اول ·{" "}
                                                     {j?.department}
                                                 </p>
-                                                {a.sync_status === 'pending' && <p>در انتظار ارسال به شیرپوینت</p>}
-                                                {a.sync_status === 'sent' && <p>ارسال به شیرپوینت انجام شد</p>}
-                                                {a.status_unavailable && <p>دریافت آخرین وضعیت از شیرپوینت موقتاً امکان‌پذیر نیست.</p>}
+                                                {a.sync_status === 'pending' && <p>در انتظار ثبت نهایی درخواست</p>}
+                                                {a.sync_status === 'sent' && <p>درخواست با موفقیت ثبت شد</p>}
+                                                {a.status_unavailable && <p>دریافت آخرین وضعیت درخواست موقتاً امکان‌پذیر نیست.</p>}
                                                 {['در انتظار آزمون', 'مصاحبه'].includes(a.status) && !a.status_unavailable && <button className="mt-3 rounded-xl bg-[#07539b] px-4 py-2 text-sm font-bold text-white" onClick={() => go('/assessment?applicationId=' + a.id)}>مشاهده و تکمیل آزمون‌ها</button>}
+                                                <button className="mt-3 mr-3 rounded-xl border border-blue-200 px-4 py-2 text-sm font-bold text-[#07539b]" onClick={() => go('/assessment/results?applicationId=' + a.id)}>نتایج آزمون‌ها</button>
                                                 {a.status === 'مصاحبه' && <p>آزمون‌ها ثبت شده‌اند. برای اطلاع از زمان مصاحبه با منابع انسانی تماس بگیرید.</p>}
                                                 <ol aria-label="مراحل درخواست" className="mt-4 flex flex-wrap gap-2 text-xs">
                                                     {(a.status === 'رد شده' ? ['ثبت اولیه رزومه', 'رد شده'] : ['ثبت اولیه رزومه', 'در انتظار آزمون', 'مصاحبه']).map((step, index) => <li key={step} className={'rounded-lg px-3 py-2 ' + (step === a.status ? 'bg-blue-50 font-bold text-[#07539b]' : 'bg-slate-50 text-slate-400')}><span className="ml-1">{new Intl.NumberFormat('fa-IR').format(index + 1)}</span>{step}</li>)}
